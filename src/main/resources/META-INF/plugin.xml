@@ -1,0 +1,41 @@
+<idea-plugin>
+    <id>com.ahmadriza.symlinkteleport</id>
+    <name>Symlink Teleport</name>
+    <vendor>Ahmad Riza</vendor>
+    <description><![CDATA[
+        Jumps from a git-submodule file opened via its real path (e.g. via the Changes
+        view's "Jump to Source") to the Gradle-synced symlinked copy, so IDE autocomplete
+        and navigation work on it. The submodules directory name (default "submodules")
+        is configurable under Settings | Tools | Symlink Teleport.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <projectService serviceImplementation="com.ahmadriza.symlinkteleport.SymlinkTeleportSettings"/>
+        <projectConfigurable
+            parentId="tools"
+            instance="com.ahmadriza.symlinkteleport.SymlinkTeleportConfigurable"
+            id="com.ahmadriza.symlinkteleport.SymlinkTeleportConfigurable"
+            displayName="Symlink Teleport"/>
+    </extensions>
+
+    <actions>
+        <action id="SymlinkTeleport.OpenSyncedSource"
+                class="com.ahmadriza.symlinkteleport.OpenSyncedSourceAction"
+                text="Open Synced (Symlinked) Source"
+                description="Open the Gradle-synced symlinked copy of this submodule file">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+            <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
+            <add-to-group group-id="ChangesViewPopupMenu" anchor="last"/>
+            <add-to-group group-id="Vcs.MessageActionGroup" anchor="last"/>
+        </action>
+        <action id="SymlinkTeleport.OpenRealSource"
+                class="com.ahmadriza.symlinkteleport.OpenRealSourceAction"
+                text="Open Actual (Real) Source"
+                description="Open the real file behind this symlinked copy">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+            <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>
